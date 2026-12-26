@@ -1,0 +1,275 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Tracker</title>
+    <link rel = "stylesheet" href = "style.css" >
+</head>
+<body>
+    <h1 id = "heading"> Student Expense Tracker </h1> 
+    <p> Manage your money smartly! </p>
+
+    <br> <br>
+
+    <h2> <u> Balance </u> </h2>
+    <section class = "summary"> 
+        <div class = "card balance-card"> 
+            <h3> Total Balance </h3> 
+            <p id = "totalBalance"> 5,000 Rs. </p> 
+        </div> 
+        <br>
+        <div class = "card income-card"> 
+            <h3> Total Income </h3> 
+            <p id = "totalIncome"> 8,000 Rs. </p> 
+        </div> 
+        <br>
+        <div class = "card expense-card"> 
+            <h3> Total Expenses </h3> 
+            <p id = "totalExpenses" > 3,000 Rs. </p> 
+        </div> 
+    </section> 
+
+    <br> <br> 
+
+   
+
+    <form id = "transactionForm">
+        <h2> <u> Add New Transaction </u> </h2>  
+        <br>
+        <h3> Transaction Name </h3> 
+        <input id = "title" class = "input" type = "text" placeholder = "Enter New Transaction">
+
+        <h3> Amount </h3>
+        <input id = "amount" class = "input" type = "number" placeholder = "Enter Amount">
+
+        <h3> Transaction Type </h3>
+        <select id = "type" class = "input" name = "tansaction"> 
+            <option value = "income"> Income </option>
+            <option value = "expense"> Expense </option> 
+        </select> 
+
+        <br><br><br>
+
+        <button id = "addTransaction"> <b> Add Transaction </b> </button>
+    
+        <br><br>
+    </form>
+
+    <h2> <u> Recent Transactions </u> </h2>
+    <section class = "summary transaction" id = "transaction"> 
+        <div class = "card lunch"> 
+            <h3> Lunch </h3>
+            <p> 100 Rs. </p> 
+        </div> 
+        <br>
+        <div class = "card bus"> 
+            <h3> Bus Fare </h3> 
+            <p> 40 Rs. </p> 
+        </div> 
+        <br>
+        <div class = "card books"> 
+            <h3> Books </h3> 
+            <p> 500 Rs. </p> 
+        </div> 
+    </section> 
+
+
+    <script src = "script.js"> </script>
+</body>
+</html> -->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Student Expense Tracker</title>
+    <meta name="description" content="Track student income, expenses and monthly budget.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>💰 SpendWise</h2>
+        <p class="tagline">Student Finance</p>
+
+        <nav>
+            <a class="active" href="#overview">▦ Overview</a>
+            <a href="#transactions">⇄ Transactions</a>
+            <a href="#analytics">▥ Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Manage your money</p>
+            <small>Track smart. Spend wisely.</small>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your financial overview.</p>
+            </div>
+            <button type="button" id="themeToggle" class="ghost">🌙 Dark mode</button>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="stats" id="overview">
+
+            <div class="stat-card balance">
+                <p>Total Balance</p>
+                <h2 id="balance">₹0</h2>
+                <span>Available money</span>
+            </div>
+
+            <div class="stat-card income">
+                <p>Total Income</p>
+                <h2 id="income">₹0</h2>
+                <span>Money received</span>
+            </div>
+
+            <div class="stat-card expense">
+                <p>Total Expenses</p>
+                <h2 id="expense">₹0</h2>
+                <span>Money spent</span>
+            </div>
+
+        </section>
+
+        <!-- Monthly Budget -->
+        <section class="panel">
+            <h2>Monthly Budget</h2>
+            <div class="toolbar">
+                <input type="number" id="budget" min="0" step="1" placeholder="Set budget (₹)" aria-label="Monthly budget">
+            </div>
+            <div class="progress"><div id="budgetFill" class="progress-fill"></div></div>
+            <p id="budgetText" class="muted"></p>
+        </section>
+
+        <!-- Add Transaction -->
+        <section class="panel">
+            <h2 id="formTitle">Add Transaction</h2>
+
+            <form id="transactionForm">
+
+                <div class="form-grid">
+                    <div>
+                        <label for="title">Transaction Title</label>
+                        <input type="text" id="title"
+                            placeholder="e.g. College Lunch" required>
+                    </div>
+
+                    <div>
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount"
+                            placeholder="Enter amount" min="0.01"
+                            step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label for="type">Type</label>
+                        <select id="type">
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option>Food</option>
+                            <option>Travel</option>
+                            <option>Education</option>
+                            <option>Shopping</option>
+                            <option>Entertainment</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">+ Add Transaction</button>
+                <button type="button" id="cancelEdit" class="ghost" hidden>Cancel</button>
+            </form>
+        </section>
+
+        <!-- Analytics -->
+        <section class="analytics" id="analytics">
+
+            <div class="panel chart-panel">
+                <h2>Monthly Expenses</h2>
+                <p class="muted">Last 6 months</p>
+                <div id="chart" class="chart"></div>
+            </div>
+
+            <div class="panel category-panel">
+                <h2>Expense Categories</h2>
+                <p class="muted">This month's spending</p>
+                <div id="categories"></div>
+            </div>
+
+        </section>
+
+        <!-- Transactions -->
+        <section class="panel transactions" id="transactions">
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Transactions</h2>
+                    <p class="muted">Your latest money activity</p>
+                </div>
+                <span id="transactionCount">0 transactions</span>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Search title or category" aria-label="Search">
+                <select id="filterType" aria-label="Filter by type">
+                    <option value="all">All types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+                <button type="button" id="exportBtn" class="ghost">Export CSV</button>
+                <button type="button" id="clearBtn" class="ghost">Clear all</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>Made for students ❤️ | SpendWise</footer>
+
+    </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
