@@ -22,3 +22,5 @@ Download the files into one folder and open `index.html`.
 
 ## Limitations
 Data stays in one browser. There is no login or backend.
+
+🔗 **Live Demo:** [Open SpendWise](https://purvikannouje2025-art.github.io/SpendWise/)
